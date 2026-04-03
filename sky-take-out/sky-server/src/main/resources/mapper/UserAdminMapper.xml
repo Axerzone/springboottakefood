@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.sky.mapper.UserAdminMapper">
+
+    <select id="pageQuery" resultType="com.sky.entity.User">
+        select * from user
+        <where>
+            <if test="name != null and name != ''">
+                name like concat('%', #{name}, '%')
+            </if>
+            <if test="phone != null and phone != ''">
+                and phone like concat('%', #{phone}, '%')
+            </if>
+        </where>
+        order by create_time desc
+    </select>
+
+    <select id="getStatisticsById" resultType="com.sky.vo.UserStatisticsVO">
+        select u.id, u.name, u.phone, u.sex, u.id_number, u.avatar, u.create_time,
+               count(o.id) as totalOrders,
+               coalesce(sum(o.amount), 0) as totalSpending
+        from user u
+        left join orders o on u.id = o.user_id and o.status = 5
+        where u.id = #{id}
+        group by u.id
+    </select>
+</mapper>

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.sky.mapper.StoreSettingsMapper">
+
+    <update id="update">
+        update store_settings
+        <set>
+            <if test="mondayOpen != null">
+                monday_open = #{mondayOpen},
+            </if>
+            <if test="mondayClose != null">
+                monday_close = #{mondayClose},
+            </if>
+            <if test="tuesdayOpen != null">
+                tuesday_open = #{tuesdayOpen},
+            </if>
+            <if test="tuesdayClose != null">
+                tuesday_close = #{tuesdayClose},
+            </if>
+            <if test="wednesdayOpen != null">
+                wednesday_open = #{wednesdayOpen},
+            </if>
+            <if test="wednesdayClose != null">
+                wednesday_close = #{wednesdayClose},
+            </if>
+            <if test="thursdayOpen != null">
+                thursday_open = #{thursdayOpen},
+            </if>
+            <if test="thursdayClose != null">
+                thursday_close = #{thursdayClose},
+            </if>
+            <if test="fridayOpen != null">
+                friday_open = #{fridayOpen},
+            </if>
+            <if test="fridayClose != null">
+                friday_close = #{fridayClose},
+            </if>
+            <if test="saturdayOpen != null">
+                saturday_open = #{saturdayOpen},
+            </if>
+            <if test="saturdayClose != null">
+                saturday_close = #{saturdayClose},
+            </if>
+            <if test="sundayOpen != null">
+                sunday_open = #{sundayOpen},
+            </if>
+            <if test="sundayClose != null">
+                sunday_close = #{sundayClose},
+            </if>
+            <if test="announcement != null">
+                announcement = #{announcement},
+            </if>
+            <if test="isBusinessHoursEnabled != null">
+                is_business_hours_enabled = #{isBusinessHoursEnabled},
+            </if>
+            update_time = now(),
+            <if test="updateUser != null">
+                update_user = #{updateUser}
+            </if>
+        </set>
+        where id = 1
+    </update>
+</mapper>
