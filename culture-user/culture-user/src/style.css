@@ -1,0 +1,437 @@
+:root {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: light;
+  color: #1f2937;
+  background-color: #f0f2f5;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  font-weight: 500;
+  color: #2563eb;
+  text-decoration: none;
+}
+
+a:hover {
+  color: #3b82f6;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: #f0f2f5;
+  color: #1f2937;
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #ffffff;
+  color: #1f2937;
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+
+button:hover {
+  border-color: #2563eb;
+}
+
+button:focus,
+button:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+.card {
+  padding: 2em;
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+}
+
+#app {
+  max-width: 100%;
+  margin: 0 auto;
+  text-align: center;
+  background: #f0f2f5;
+  min-height: 100vh;
+}
+
+/* Vant 明亮主题覆盖 */
+.van-nav-bar {
+  background: #ffffff !important;
+  border-bottom: 1px solid #e5e7eb !important;
+}
+
+.van-nav-bar__title {
+  color: #1f2937 !important;
+  font-weight: 600 !important;
+}
+
+.van-nav-bar__left,
+.van-nav-bar__right {
+  color: #6b7280 !important;
+}
+
+.van-tabbar {
+  background: #ffffff !important;
+  border-top: 1px solid #e5e7eb !important;
+  box-shadow: 0 -2px 8px rgba(0,0,0,0.06) !important;
+}
+
+.van-tabbar-item {
+  color: #9ca3af !important;
+}
+
+.van-tabbar-item--active {
+  color: #2563eb !important;
+}
+
+.van-cell-group {
+  background: #ffffff !important;
+  border-radius: 12px !important;
+  border: 1px solid #e5e7eb !important;
+}
+
+.van-cell {
+  background: #ffffff !important;
+  color: #1f2937 !important;
+  border-bottom: 1px solid #f3f4f6 !important;
+}
+
+.van-cell::after {
+  display: none !important;
+}
+
+.van-cell__title {
+  color: #1f2937 !important;
+  font-weight: 500 !important;
+}
+
+.van-cell__value {
+  color: #6b7280 !important;
+}
+
+.van-field__label {
+  color: #6b7280 !important;
+}
+
+.van-field__control {
+  color: #1f2937 !important;
+  background: transparent !important;
+}
+
+.van-field__control::placeholder {
+  color: #9ca3af !important;
+}
+
+.van-field__control:focus {
+  border-color: #2563eb !important;
+}
+
+.van-tabs__wrap {
+  background: #ffffff !important;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.van-tabs__nav {
+  background: #ffffff !important;
+}
+
+.van-tab {
+  color: #9ca3af !important;
+  font-weight: 500 !important;
+}
+
+.van-tab--active {
+  color: #2563eb !important;
+  font-weight: 600 !important;
+}
+
+.van-tabs__line {
+  background-color: #2563eb !important;
+}
+
+.van-empty__description {
+  color: #9ca3af !important;
+}
+
+.van-button--primary {
+  background: #2563eb !important;
+  border-color: #2563eb !important;
+}
+
+.van-button--primary:hover {
+  background: #3b82f6 !important;
+  border-color: #3b82f6 !important;
+}
+
+.van-button--default {
+  background: #ffffff !important;
+  border-color: #e5e7eb !important;
+  color: #1f2937 !important;
+}
+
+.van-button--danger {
+  background: #ef4444 !important;
+  border-color: #ef4444 !important;
+}
+
+.van-submit-bar {
+  background: #ffffff !important;
+  border-top: 1px solid #e5e7eb !important;
+  box-shadow: 0 -2px 8px rgba(0,0,0,0.06) !important;
+}
+
+.van-submit-bar__price {
+  color: #2563eb !important;
+  font-weight: 600 !important;
+}
+
+.van-submit-bar__button {
+  background: #2563eb !important;
+}
+
+.van-address-list {
+  background: #f0f2f5 !important;
+  padding: 0 !important;
+}
+
+.van-address-item {
+  background: #ffffff !important;
+  border-radius: 12px !important;
+  margin: 8px 12px !important;
+  border: 1px solid #e5e7eb !important;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06) !important;
+}
+
+.van-address-item__value {
+  color: #1f2937 !important;
+}
+
+.van-radio__label {
+  color: #1f2937 !important;
+}
+
+.van-radio__icon--checked .van-icon {
+  background: #2563eb !important;
+  border-color: #2563eb !important;
+}
+
+.van-checkbox__label {
+  color: #1f2937 !important;
+}
+
+.van-checkbox__icon--checked .van-icon {
+  background: #2563eb !important;
+  border-color: #2563eb !important;
+}
+
+.van-popup {
+  background: #ffffff !important;
+  color: #1f2937 !important;
+  border-radius: 16px 16px 0 0 !important;
+}
+
+.van-picker {
+  background: #ffffff !important;
+}
+
+.van-picker__toolbar {
+  background: #ffffff !important;
+  border-bottom: 1px solid #e5e7eb !important;
+}
+
+.van-picker__title {
+  color: #1f2937 !important;
+  font-weight: 600 !important;
+}
+
+.van-picker__cancel,
+.van-picker__confirm {
+  color: #2563eb !important;
+}
+
+.van-picker-column__item {
+  color: #1f2937 !important;
+}
+
+.van-picker-column__item--selected {
+  color: #2563eb !important;
+  font-weight: 600 !important;
+}
+
+.van-picker__columns {
+  background: #ffffff;
+}
+
+.van-date-picker {
+  background: #ffffff !important;
+}
+
+.van-date-picker__header {
+  background: #ffffff !important;
+  border-bottom: 1px solid #e5e7eb !important;
+}
+
+.van-date-picker__header-title {
+  color: #1f2937 !important;
+}
+
+.van-toast {
+  background: rgba(31,41,55,0.95) !important;
+  color: #ffffff !important;
+  border: 1px solid #374151 !important;
+  border-radius: 10px !important;
+}
+
+.van-loading__spinner {
+  color: #2563eb !important;
+}
+
+.van-divider {
+  border-color: #f3f4f6 !important;
+}
+
+.van-uploader__upload {
+  background: #f9fafb !important;
+  border: 1px dashed #d1d5db !important;
+}
+
+.van-uploader__preview {
+  border-radius: 8px !important;
+}
+
+.van-notice-bar {
+  background: rgba(37,99,235,0.08) !important;
+  color: #2563eb !important;
+  border: 1px solid rgba(37,99,235,0.2) !important;
+}
+
+.van-pull-refresh {
+  background: transparent !important;
+}
+
+.van-list {
+  background: transparent !important;
+}
+
+.van-tag {
+  border-radius: 4px !important;
+}
+
+.van-tag--primary {
+  background: rgba(37,99,235,0.1) !important;
+  color: #2563eb !important;
+  border-color: rgba(37,99,235,0.3) !important;
+}
+
+.van-tag--success {
+  background: rgba(16,185,129,0.1) !important;
+  color: #10b981 !important;
+  border-color: rgba(16,185,129,0.3) !important;
+}
+
+.van-tag--warning {
+  background: rgba(245,158,11,0.1) !important;
+  color: #f59e0b !important;
+  border-color: rgba(245,158,11,0.3) !important;
+}
+
+.van-tag--danger {
+  background: rgba(239,68,68,0.1) !important;
+  color: #ef4444 !important;
+  border-color: rgba(239,68,68,0.3) !important;
+}
+
+.van-search {
+  background: #ffffff !important;
+}
+
+.van-dialog {
+  background: #ffffff !important;
+  border-radius: 16px !important;
+  border: 1px solid #e5e7eb !important;
+}
+
+.van-dialog__header {
+  color: #1f2937 !important;
+  font-weight: 600 !important;
+}
+
+.van-dialog__message {
+  color: #6b7280 !important;
+}
+
+.van-rate__icon--full {
+  color: #2563eb !important;
+}
+
+.van-rate__icon--half {
+  color: #2563eb !important;
+}
+
+.van-action-sheet {
+  background: #ffffff !important;
+  border-radius: 16px 16px 0 0 !important;
+}
+
+.van-action-sheet__item {
+  color: #1f2937 !important;
+}
+
+.van-action-sheet__item--active {
+  color: #2563eb !important;
+}
+
+.van-action-sheet__cancel {
+  color: #6b7280 !important;
+  background: #f9fafb !important;
+}
+
+.van-calendar__popup {
+  background: #ffffff !important;
+}
+
+.van-calendar__header-title {
+  color: #1f2937 !important;
+}
+
+.van-calendar__header-subtitle {
+  color: #1f2937 !important;
+}
+
+.van-calendar__day {
+  color: #1f2937 !important;
+}
+
+.van-calendar__day--selected {
+  background: #2563eb !important;
+  color: #ffffff !important;
+}
+
+.van-calendar__day--start,
+.van-calendar__day--end {
+  background: #2563eb !important;
+  color: #ffffff !important;
+}
+
+.van-calendar__day--middle {
+  background: rgba(37,99,235,0.1) !important;
+  color: #2563eb !important;
+}

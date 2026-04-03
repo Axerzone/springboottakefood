@@ -1,0 +1,36 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e255]:
+    - generic [ref=e259]: 我的订单
+    - tablist [ref=e265]:
+      - tab "全部" [selected] [ref=e266] [cursor=pointer]:
+        - generic [ref=e267]: 全部
+      - tab "待付款" [ref=e268] [cursor=pointer]:
+        - generic [ref=e269]: 待付款
+      - tab "待接单" [ref=e270] [cursor=pointer]:
+        - generic [ref=e271]: 待接单
+      - tab "已接单" [ref=e272] [cursor=pointer]:
+        - generic [ref=e273]: 已接单
+      - tab "派送中" [ref=e274] [cursor=pointer]:
+        - generic [ref=e275]: 派送中
+      - tab "已完成" [ref=e276] [cursor=pointer]:
+        - generic [ref=e277]: 已完成
+    - generic [ref=e280]:
+      - img [ref=e282]
+      - paragraph [ref=e300]: 暂无订单记录
+    - tablist [ref=e301]:
+      - tab " 点餐" [ref=e302] [cursor=pointer]:
+        - generic [ref=e304]: 
+        - generic [ref=e305]: 点餐
+      - tab " 购物车" [ref=e306] [cursor=pointer]:
+        - generic [ref=e308]: 
+        - generic [ref=e309]: 购物车
+      - tab " 订单" [selected] [ref=e310] [cursor=pointer]:
+        - generic [ref=e312]: 
+        - generic [ref=e313]: 订单
+      - tab " 地址簿" [ref=e314] [cursor=pointer]:
+        - generic [ref=e316]: 
+        - generic [ref=e317]: 地址簿
+      - tab " 账号" [ref=e318] [cursor=pointer]:
+        - generic [ref=e320]: 
+        - generic [ref=e321]: 账号
+  - text: 

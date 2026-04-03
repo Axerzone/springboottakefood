@@ -1,0 +1,23 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e207]:
+    - generic [ref=e211]: 购物车
+    - generic [ref=e213]:
+      - img [ref=e215]
+      - paragraph [ref=e233]: 购物车空空如也
+    - tablist [ref=e234]:
+      - tab " 点餐" [ref=e235] [cursor=pointer]:
+        - generic [ref=e237]: 
+        - generic [ref=e238]: 点餐
+      - tab " 购物车" [selected] [ref=e239] [cursor=pointer]:
+        - generic [ref=e241]: 
+        - generic [ref=e242]: 购物车
+      - tab " 订单" [ref=e243] [cursor=pointer]:
+        - generic [ref=e245]: 
+        - generic [ref=e246]: 订单
+      - tab " 地址簿" [ref=e247] [cursor=pointer]:
+        - generic [ref=e249]: 
+        - generic [ref=e250]: 地址簿
+      - tab " 账号" [ref=e251] [cursor=pointer]:
+        - generic [ref=e253]: 
+        - generic [ref=e254]: 账号
+  - text: 

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ChangeListManager">
+    <list default="true" id="a786dbe7-514a-41fd-8f2c-7dbb1449fb98" name="更改" comment="">
+      <change beforePath="$PROJECT_DIR$/sky-take-out/sky-take-out/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/sky-take-out/sky-take-out/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sky-take-out/sky-take-out/sky-common/src/main/java/com/sky/constant/AutoFillConstant.java" beforeDir="false" afterPath="$PROJECT_DIR$/sky-take-out/sky-take-out/sky-common/src/main/java/com/sky/constant/AutoFillConstant.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sky-take-out/sky-take-out/sky-common/src/main/java/com/sky/constant/JwtClaimsConstant.java" beforeDir="false" afterPath="$PROJECT_DIR$/sky-take-out/sky-take-out/sky-common/src/main/java/com/sky/constant/JwtClaimsConstant.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sky-take-out/sky-take-out/sky-common/src/main/java/com/sky/json/JacksonObjectMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/sky-take-out/sky-take-out/sky-common/src/main/java/com/sky/json/JacksonObjectMapper.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sky-take-out/sky-take-out/sky-pojo/src/main/java/com/sky/dto/DishDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/sky-take-out/sky-take-out/sky-pojo/src/main/java/com/sky/dto/DishDTO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sky-take-out/sky-take-out/sky-pojo/src/main/java/com/sky/dto/UserLoginDTO.java" beforeDir="false" afterPath="$PROJECT_DIR$/sky-take-out/sky-take-out/sky-pojo/src/main/java/com/sky/dto/UserLoginDTO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sky-take-out/sky-take-out/sky-pojo/src/main/java/com/sky/entity/User.java" beforeDir="false" afterPath="$PROJECT_DIR$/sky-take-out/sky-take-out/sky-pojo/src/main/java/com/sky/entity/User.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sky-take-out/sky-take-out/sky-pojo/src/main/java/com/sky/vo/UserLoginVO.java" beforeDir="false" afterPath="$PROJECT_DIR$/sky-take-out/sky-take-out/sky-pojo/src/main/java/com/sky/vo/UserLoginVO.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sky-take-out/sky-take-out/sky-server/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/sky-take-out/sky-take-out/sky-server/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sky-take-out/sky-take-out/sky-server/src/main/java/com/sky/SkyApplication.java" beforeDir="false" afterPath="$PROJECT_DIR$/sky-take-out/sky-take-out/sky-server/src/main/java/com/sky/SkyApplication.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sky-take-out/sky-take-out/sky-server/src/main/java/com/sky/annotation/AutoFill.java" beforeDir="false" afterPath="$PROJECT_DIR$/sky-take-out/sky-take-out/sky-server/src/main/java/com/sky/annotation/AutoFill.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sky-take-out/sky-take-out/sky-server/src/main/java/com/sky/config/OssConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/sky-take-out/sky-take-out/sky-server/src/main/java/com/sky/config/OssConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sky-take-out/sky-take-out/sky-server/src/main/java/com/sky/config/WebMvcConfiguration.java" beforeDir="false" afterPath="$PROJECT_DIR$/sky-take-out/sky-take-out/sky-server/src/main/java/com/sky/config/WebMvcConfiguration.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sky-take-out/sky-take-out/sky-server/src/main/java/com/sky/controller/admin/CommonController.java" beforeDir="false" afterPath="$PROJECT_DIR$/sky-take-out/sky-take-out/sky-server/src/main/java/com/sky/controller/admin/CommonController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sky-take-out/sky-take-out/sky-server/src/main/java/com/sky/controller/admin/DishController.java" beforeDir="false" afterPath="$PROJECT_DIR$/sky-take-out/sky-take-out/sky-server/src/main/java/com/sky/controller/admin/DishController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sky-take-out/sky-take-out/sky-server/src/main/java/com/sky/controller/admin/EmployeeController.java" beforeDir="false" afterPath="$PROJECT_DIR$/sky-take-out/sky-take-out/sky-server/src/main/java/com/sky/controller/admin/EmployeeController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sky-take-out/sky-take-out/sky-server/src/main/java/com/sky/controller/admin/ReportController.java" beforeDir="false" afterPath="$PROJECT_DIR$/sky-take-out/sky-take-out/sky-server/src/main/java/com/sky/controller/admin/ReportController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sky-take-out/sky-take-out/sky-server/src/main/java/com/sky/controller/admin/ShopController.java" beforeDir="false" afterPath="$PROJECT_DIR$/sky-take-out/sky-take-out/sky-server/src/main/java/com/sky/controller/admin/ShopController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sky-take-out/sky-take-out/sky-server/src/main/java/com/sky/controller/user/OrdersController.java" beforeDir="false" afterPath="$PROJECT_DIR$/sky-take-out/sky-take-out/sky-server/src/main/java/com/sky/controller/user/OrdersController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sky-take-out/sky-take-out/sky-server/src/main/java/com/sky/controller/user/ShopController.java" beforeDir="false" afterPath="$PROJECT_DIR$/sky-take-out/sky-take-out/sky-server/src/main/java/com/sky/controller/user/ShopController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sky-take-out/sky-take-out/sky-server/src/main/java/com/sky/controller/user/UserController.java" beforeDir="false" afterPath="$PROJECT_DIR$/sky-take-out/sky-take-out/sky-server/src/main/java/com/sky/controller/user/UserController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sky-take-out/sky-take-out/sky-server/src/main/java/com/sky/mapper/EmployeeMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/sky-take-out/sky-take-out/sky-server/src/main/java/com/sky/mapper/EmployeeMapper.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sky-take-out/sky-take-out/sky-server/src/main/java/com/sky/mapper/UserMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/sky-take-out/sky-take-out/sky-server/src/main/java/com/sky/mapper/UserMapper.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sky-take-out/sky-take-out/sky-server/src/main/java/com/sky/service/UserService.java" beforeDir="false" afterPath="$PROJECT_DIR$/sky-take-out/sky-take-out/sky-server/src/main/java/com/sky/service/UserService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sky-take-out/sky-take-out/sky-server/src/main/java/com/sky/service/impl/OrdersServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/sky-take-out/sky-take-out/sky-server/src/main/java/com/sky/service/impl/OrdersServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sky-take-out/sky-take-out/sky-server/src/main/java/com/sky/service/impl/UserServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/sky-take-out/sky-take-out/sky-server/src/main/java/com/sky/service/impl/UserServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sky-take-out/sky-take-out/sky-server/src/main/java/com/sky/service/impl/WorkspaceServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/sky-take-out/sky-take-out/sky-server/src/main/java/com/sky/service/impl/WorkspaceServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sky-take-out/sky-take-out/sky-server/src/main/java/com/sky/task/Demo1.java" beforeDir="false" afterPath="$PROJECT_DIR$/sky-take-out/sky-take-out/sky-server/src/main/java/com/sky/task/Demo1.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sky-take-out/sky-take-out/sky-server/src/main/resources/application-dev.yml" beforeDir="false" afterPath="$PROJECT_DIR$/sky-take-out/sky-take-out/sky-server/src/main/resources/application-dev.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sky-take-out/sky-take-out/sky-server/src/main/resources/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/sky-take-out/sky-take-out/sky-server/src/main/resources/application.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/sky-take-out/sky-take-out/sky-server/src/main/resources/com/sky/mapper/AddressBookMapper.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/sky-take-out/sky-take-out/sky-server/src/main/resources/com/sky/mapper/CategoryMapper.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/sky-take-out/sky-take-out/sky-server/src/main/resources/com/sky/mapper/DishFlavorMapper.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/sky-take-out/sky-take-out/sky-server/src/main/resources/com/sky/mapper/DishMapper.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/sky-take-out/sky-take-out/sky-server/src/main/resources/com/sky/mapper/EmployeeMapper.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/sky-take-out/sky-take-out/sky-server/src/main/resources/com/sky/mapper/OrderDetailMapper.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/sky-take-out/sky-take-out/sky-server/src/main/resources/com/sky/mapper/OrdersMapper.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/sky-take-out/sky-take-out/sky-server/src/main/resources/com/sky/mapper/SetmealDishMapper.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/sky-take-out/sky-take-out/sky-server/src/main/resources/com/sky/mapper/SetmealMapper.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/sky-take-out/sky-take-out/sky-server/src/main/resources/com/sky/mapper/ShoppingCartMapper.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/sky-take-out/sky-take-out/sky-server/src/main/resources/com/sky/mapper/UserMapper.xml" beforeDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/sky-take-out/sky-take-out" />
+  </component>
+  <component name="McpProjectServerCommands">
+    <commands />
+    <urls />
+  </component>
+  <component name="ProjectColorInfo"><![CDATA[{
+  "associatedIndex": 1
+}]]></component>
+  <component name="ProjectId" id="3BiQnrA5bHiyBxtMxbsEuLcdPFa" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
+    "git-widget-placeholder": "master",
+    "junie.onboarding.icon.badge.shown": "true",
+    "last_opened_file_path": "D:/springboottakefood",
+    "to.speed.mode.migration.done": "true"
+  }
+}]]></component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-26cb7f24e5b0-intellij.indexing.shared.core-IU-253.29346.138" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="默认任务">
+      <changelist id="a786dbe7-514a-41fd-8f2c-7dbb1449fb98" name="更改" comment="" />
+      <created>1774969583323</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1774969583323</updated>
+    </task>
+    <servers />
+  </component>
+</project>

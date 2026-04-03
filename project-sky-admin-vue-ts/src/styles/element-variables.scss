@@ -1,0 +1,17 @@
+// Element UI 明亮企业正式风主题
+$--color-success: #10b981;
+$--color-danger: #ef4444;
+$--color-info: #9ca3af;
+$--button-font-weight: 400;
+$--border-color-light: #e5e7eb;
+$--border-color-lighter: #f3f4f6;
+$--table-border: 1px solid #e5e7eb;
+$--color-primary: #2563eb;
+$--color-warning: #f59e0b;
+$--color-text-primary: #1f2937;
+$--color-text-regular: #6b7280;
+$--color-text-placeholder: #9ca3af;
+$--border-color-base: #d1d5db;
+$--background-color-base: #f0f2f5;
+$--font-path: '~element-ui/lib/theme-chalk/fonts';
+@import '~element-ui/packages/theme-chalk/src/index';

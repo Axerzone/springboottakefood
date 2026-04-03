@@ -1,0 +1,3 @@
+[     151ms] [WARNING] [Vue Router warn]: The `next()` callback in navigation guards is deprecated. Return the value instead of calling `next(value)`. @ http://localhost:5174/node_modules/.vite/deps/vue-router.js?v=62f1daf4:3691
+[     152ms] [WARNING] [Vue Router warn]: The `next()` callback in navigation guards is deprecated. Return the value instead of calling `next(value)`. @ http://localhost:5174/node_modules/.vite/deps/vue-router.js?v=62f1daf4:3691
+[     410ms] [VERBOSE] [DOM] Input elements should have autocomplete attributes (suggested: "current-password"): (More info: https://goo.gl/9p2vKq) %o @ http://localhost:5174/login:0

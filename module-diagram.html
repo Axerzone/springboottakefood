@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>苍穹外卖 - 项目模块图</title>
+<style>
+  :root {
+    --bg: #0f1419;
+    --card-bg: #1a2332;
+    --card-border: #2a3a52;
+    --accent-blue: #4f9cf9;
+    --accent-green: #3dd68c;
+    --accent-orange: #f9a84d;
+    --accent-red: #f96868;
+    --accent-purple: #a78bfa;
+    --accent-teal: #38bdf8;
+    --text: #e2e8f0;
+    --text-muted: #8899a8;
+    --arrow: #4f9cf9;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 40px 20px;
+  }
+  .page-header {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+  .page-header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #4f9cf9, #a78bfa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 8px;
+  }
+  .page-header p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+  }
+  .legend {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+  .legend-dot {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+  }
+  .diagram {
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  /* ---- Level Labels ---- */
+  .level-label {
+    text-align: center;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+    position: relative;
+  }
+  .level-label::before,
+  .level-label::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 120px;
+    height: 1px;
+    background: var(--card-border);
+  }
+  .level-label::before { right: calc(50% + 80px); }
+  .level-label::after { left: calc(50% + 80px); }
+
+  /* ---- Row layout ---- */
+  .row {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+
+  /* ---- Module cards ---- */
+  .module {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: default;
+  }
+  .module:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 32px rgba(79, 156, 249, 0.15);
+  }
+  .module-header {
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #fff;
+  }
+  .module-icon {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+  }
+  .module-body {
+    padding: 0 18px 14px;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+  .module-body .tag {
+    display: inline-block;
+    background: rgba(79,156,249,0.12);
+    border: 1px solid rgba(79,156,249,0.25);
+    border-radius: 4px;
+    padding: 1px 7px;
+    margin: 2px 3px 2px 0;
+    font-size: 0.72rem;
+    color: #8ab8f7;
+    cursor: default;
+  }
+  .module-body .tag.orange { background:rgba(249,168,77,0.12); border-color:rgba(249,168,77,0.25); color: #f5c87a; }
+  .module-body .tag.green  { background:rgba(61,214,140,0.12); border-color:rgba(61,214,140,0.25); color: #6de8b0; }
+  .module-body .tag.red    { background:rgba(249,104,104,0.12); border-color:rgba(249,104,104,0.25); color: #f99090; }
+  .module-body .tag.purple { background:rgba(167,139,250,0.12); border-color:rgba(167,139,250,0.25); color: #c4b5fd; }
+
+  /* Color variants */
+  .module.blue   { border-color: rgba(79,156,249,0.35); }
+  .module.blue   .module-header { background: rgba(79,156,249,0.18); }
+  .module.blue   .module-icon   { background: var(--accent-blue); }
+
+  .module.green  { border-color: rgba(61,214,140,0.35); }
+  .module.green  .module-header { background: rgba(61,214,140,0.18); }
+  .module.green  .module-icon   { background: var(--accent-green); }
+
+  .module.orange { border-color: rgba(249,168,77,0.35); }
+  .module.orange .module-header { background: rgba(249,168,77,0.18); }
+  .module.orange .module-icon   { background: var(--accent-orange); }
+
+  .module.purple { border-color: rgba(167,139,250,0.35); }
+  .module.purple .module-header { background: rgba(167,139,250,0.18); }
+  .module.purple .module-icon   { background: var(--accent-purple); }
+
+  /* ---- SVG connector ---- */
+  .connector {
+    display: flex;
+    justify-content: center;
+    margin: 0;
+    height: 50px;
+    align-items: center;
+  }
+  .connector svg { overflow: visible; }
+
+  /* ---- Detail cards ---- */
+  .detail-row {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  .detail-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    padding: 14px 18px;
+    width: 220px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .detail-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(79,156,249,0.1);
+  }
+  .detail-card h4 {
+    font-size: 0.8rem;
+    color: var(--accent-blue);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .detail-card h4 .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent-blue);
+    display: inline-block;
+  }
+  .detail-card ul {
+    list-style: none;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    line-height: 1.8;
+  }
+  .detail-card ul li::before {
+    content: '›';
+    color: var(--accent-blue);
+    margin-right: 5px;
+    font-weight: bold;
+  }
+
+  /* ---- Tech stack ---- */
+  .tech-row {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 40px;
+  }
+  .tech-chip {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: 6px 16px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  /* ---- Frontend section ---- */
+  .fe-section {
+    max-width: 1100px;
+    margin: 48px auto 0;
+  }
+  .fe-title {
+    text-align: center;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+  }
+  .fe-title::before,
+  .fe-title::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 80px;
+    height: 1px;
+    background: var(--card-border);
+  }
+  .fe-row {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .fe-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 16px 24px;
+    text-align: center;
+    width: 200px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .fe-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(79,156,249,0.1);
+  }
+  .fe-card .fe-icon {
+    font-size: 1.8rem;
+    margin-bottom: 8px;
+  }
+  .fe-card h3 { font-size: 0.9rem; margin-bottom: 4px; }
+  .fe-card p { font-size: 0.75rem; color: var(--text-muted); }
+
+  .section-gap { margin-top: 48px; }
+
+  /* Tooltip */
+  .tooltip {
+    position: relative;
+  }
+  .tooltip::after {
+    content: attr(data-tip);
+    position: absolute;
+    bottom: 110%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #2a3a52;
+    color: #e2e8f0;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.7rem;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+    border: 1px solid var(--card-border);
+    z-index: 10;
+  }
+  .tooltip:hover::after { opacity: 1; }
+
+  /* Collapsible detail */
+  .toggle-btn {
+    display: block;
+    margin: 0 auto 24px;
+    background: rgba(79,156,249,0.12);
+    border: 1px solid rgba(79,156,249,0.3);
+    border-radius: 20px;
+    color: #8ab8f7;
+    padding: 7px 20px;
+    cursor: pointer;
+    font-size: 0.82rem;
+    transition: background 0.2s;
+  }
+  .toggle-btn:hover { background: rgba(79,156,249,0.2); }
+  .extra-details { display: none; }
+  .extra-details.open { display: block; }
+
+  @media (max-width: 700px) {
+    .module { width: 100% !important; }
+    .detail-card { width: 100%; }
+    .fe-card { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <h1>苍穹外卖 · 项目模块图</h1>
+  <p>sky-take-out &nbsp;|&nbsp; Spring Boot 2.7.3 &nbsp;|&nbsp; Maven 多模块 &nbsp;|&nbsp; MySQL + Redis</p>
+</div>
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background:#4f9cf9"></div>数据层</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#3dd68c"></div>通用工具层</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#f9a84d"></div>业务服务层</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#a78bfa"></div>前端项目</div>
+</div>
+
+<!-- ==================== Parent POM ==================== -->
+<div class="diagram" style="text-align:center; margin-bottom:24px;">
+  <div style="display:inline-block; background:rgba(79,156,249,0.08); border:1px solid rgba(79,156,249,0.3); border-radius:12px; padding:10px 28px;">
+    <div style="font-size:0.85rem; color:var(--accent-blue); font-weight:600;">sky-take-out</div>
+    <div style="font-size:0.72rem; color:var(--text-muted); margin-top:2px;">Parent POM · 依赖版本管理</div>
+  </div>
+</div>
+
+<div class="connector">
+  <svg width="120" height="30">
+    <line x1="60" y1="0" x2="60" y2="30" stroke="var(--card-border)" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <polygon points="60,30 55,22 65,22" fill="var(--card-border)"/>
+  </svg>
+</div>
+
+<!-- ==================== Maven Modules ==================== -->
+<div class="level-label">Maven Module</div>
+<div class="row">
+  <!-- sky-pojo -->
+  <div class="module blue tooltip" data-tip="纯数据对象层，无业务逻辑" style="width:260px;">
+    <div class="module-header">
+      <div class="module-icon">📦</div>
+      sky-pojo
+    </div>
+    <div class="module-body">
+      <div style="margin-bottom:8px; color:#8ab8f7;">数据对象层</div>
+      <div>
+        <span class="tag">com.sky.dto</span>
+        <span class="tag">com.sky.entity</span>
+        <span class="tag">com.sky.vo</span>
+      </div>
+      <div style="margin-top:8px; font-size:0.72rem; color:#5a7a9a;">
+        DTO / Entity / VO · 30+ 类<br>
+        被 sky-server 引用为参数和返回值类型
+      </div>
+    </div>
+  </div>
+
+  <!-- sky-common -->
+  <div class="module green tooltip" data-tip="通用工具层，不依赖其他业务模块" style="width:260px;">
+    <div class="module-header">
+      <div class="module-icon">🛠</div>
+      sky-common
+    </div>
+    <div class="module-body">
+      <div style="margin-bottom:8px; color:#6de8b0;">通用工具层</div>
+      <div>
+        <span class="tag green">constant</span>
+        <span class="tag green">context</span>
+        <span class="tag green">enumeration</span>
+        <span class="tag green">exception</span>
+        <span class="tag green">json</span>
+        <span class="tag green">properties</span>
+        <span class="tag green">result</span>
+        <span class="tag green">utils</span>
+      </div>
+      <div style="margin-top:8px; font-size:0.72rem; color:#3a6a4a;">
+        JWT / OSS / 异常 / 响应封装 / 工具类
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="connector">
+  <svg width="200" height="30">
+    <line x1="10" y1="0" x2="10" y2="30" stroke="var(--card-border)" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <line x1="190" y1="0" x2="190" y2="30" stroke="var(--card-border)" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <line x1="10" y1="15" x2="190" y2="15" stroke="var(--card-border)" stroke-width="1.5"/>
+    <line x1="100" y1="15" x2="100" y2="30" stroke="var(--card-border)" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <polygon points="100,30 95,22 105,22" fill="var(--card-border)"/>
+  </svg>
+</div>
+
+<!-- ==================== sky-server ==================== -->
+<div class="level-label">sky-server</div>
+<div class="row">
+  <div class="module orange" style="width:580px; border-color:rgba(249,168,77,0.4);">
+    <div class="module-header" style="background:rgba(249,168,77,0.15);">
+      <div class="module-icon" style="background:var(--accent-orange);">🚀</div>
+      sky-server &nbsp;<span style="font-size:0.72rem; font-weight:400; color:#f5c87a;">Spring Boot 主模块</span>
+    </div>
+    <div class="module-body">
+      <div style="display:flex; flex-wrap:wrap; gap:0;">
+        <div style="width:50%; min-width:200px;">
+          <div style="margin-bottom:6px; font-size:0.75rem; color:#f5c87a; font-weight:600;">Controller 层</div>
+          <div>
+            <span class="tag orange">admin (15个)</span>
+            <span class="tag orange">user (13个)</span>
+            <span class="tag orange">notify (1个)</span>
+          </div>
+          <div style="margin:6px 0; font-size:0.72rem; color:#5a7a9a;">
+            Admin: 员工/菜品/套餐/分类/订单/报表/优惠券/评论/店铺设置<br>
+            User: 菜品/套餐/购物车/订单/地址/优惠券/评论/用户
+          </div>
+          <div style="margin-top:8px; font-size:0.75rem; color:#f5c87a; font-weight:600;">Service 层</div>
+          <span class="tag orange">service (17个接口)</span>
+          <span class="tag orange">service.impl (17个实现)</span>
+          <div style="margin-top:8px; font-size:0.75rem; color:#f5c87a; font-weight:600;">Mapper 层</div>
+          <span class="tag orange">mapper (18个 MyBatis 接口)</span>
+        </div>
+        <div style="width:50%; min-width:200px;">
+          <div style="margin-bottom:6px; font-size:0.75rem; color:#f5c87a; font-weight:600;">基础设施</div>
+          <div>
+            <span class="tag purple">annotation</span>
+            <span class="tag purple">aop</span>
+            <span class="tag purple">config</span>
+            <span class="tag purple">handler</span>
+            <span class="tag purple">interceptor</span>
+            <span class="tag purple">websocket</span>
+            <span class="tag purple">task</span>
+          </div>
+          <div style="margin-top:8px; font-size:0.72rem; color:#5a7a9a;">
+            AOP自动填充 · JWT鉴权拦截器 · 全局异常处理<br>
+            Redis配置 · OSS配置 · WebSocket · 定时任务
+          </div>
+          <div style="margin-top:8px; font-size:0.75rem; color:#f5c87a; font-weight:600;">安全</div>
+          <div>
+            <span class="tag orange">JwtTokenAdminInterceptor</span>
+            <span class="tag orange">JwtTokenUserInterceptor</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== Detail Breakdown ==================== -->
+<button class="toggle-btn" onclick="document.getElementById('extra').classList.toggle('open'); this.textContent = document.getElementById('extra').classList.contains('open') ? '▲ 收起详情' : '▼ 查看完整包结构'">▼ 查看完整包结构</button>
+
+<div class="extra-details" id="extra">
+  <div class="detail-row">
+    <div class="detail-card">
+      <h4><span class="dot" style="background:#4f9cf9"></span>sky-common 包</h4>
+      <ul>
+        <li>constant — 常量定义</li>
+        <li>context — BaseContext (ThreadLocal)</li>
+        <li>enumeration — OperationType</li>
+        <li>exception — 11种业务异常</li>
+        <li>json — JacksonObjectMapper</li>
+        <li>properties — 配置属性类</li>
+        <li>result — Result / PageResult</li>
+        <li>utils — JWT / OSS / HTTP / 微信支付</li>
+      </ul>
+    </div>
+    <div class="detail-card">
+      <h4><span class="dot" style="background:#3dd68c"></span>sky-pojo 包</h4>
+      <ul>
+        <li>dto — 31个数据传输对象</li>
+        <li>entity — 16个数据库实体</li>
+        <li>vo — 22个视图返回对象</li>
+      </ul>
+    </div>
+    <div class="detail-card">
+      <h4><span class="dot" style="background:#f9a84d"></span>Controller 列表</h4>
+      <ul>
+        <li>Admin: Category, Dish, Setmeal</li>
+        <li>Admin: Employee, Orders, Report</li>
+        <li>Admin: Coupon, Notice, Review</li>
+        <li>Admin: Shop, UserMgmt, Workspace</li>
+        <li>Admin: StoreSettings</li>
+        <li>User: AddressBook, Dish, Setmeal</li>
+        <li>User: Orders, ShoppingCart, User</li>
+        <li>User: Coupon, Review, Notice</li>
+        <li>Notify: PayNotify</li>
+      </ul>
+    </div>
+    <div class="detail-card">
+      <h4><span class="dot" style="background:#a78bfa"></span>定时任务 & WebSocket</h4>
+      <ul>
+        <li>OrderTask — 超时取消（每分钟）</li>
+        <li>OrderTask — 自动完成配送（每天1AM）</li>
+        <li>WebSocketServer — /ws/{sid}</li>
+        <li>实时推送订单状态更新</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="detail-row">
+    <div class="detail-card">
+      <h4><span class="dot" style="background:#f96868"></span>依赖关系</h4>
+      <ul>
+        <li>sky-server → sky-common</li>
+        <li>sky-server → sky-pojo</li>
+        <li>sky-common → 无业务依赖</li>
+        <li>sky-pojo → 无业务依赖</li>
+      </ul>
+    </div>
+    <div class="detail-card">
+      <h4><span class="dot" style="background:#38bdf8"></span>AOP 自动填充</h4>
+      <ul>
+        <li>@AutoFill 注解标记 Mapper 方法</li>
+        <li>AutoFillAspect 拦截并填充</li>
+        <li>自动设置 createTime</li>
+        <li>自动设置 updateTime</li>
+        <li>自动设置 createUser</li>
+        <li>自动设置 updateUser</li>
+      </ul>
+    </div>
+    <div class="detail-card">
+      <h4><span class="dot" style="background:#4f9cf9"></span>MyBatis Mapper (18个)</h4>
+      <ul>
+        <li>AddressBook, Category, Coupon</li>
+        <li>Dish, DishFlavor, Employee</li>
+        <li>Notice, OrderDetail, Orders</li>
+        <li>Review, Setmeal, SetmealDish</li>
+        <li>ShoppingCart, StoreSettings</li>
+        <li>User, UserAdmin</li>
+      </ul>
+    </div>
+    <div class="detail-card">
+      <h4><span class="dot" style="background:#3dd68c"></span>配置类</h4>
+      <ul>
+        <li>CorsFilter — 跨域过滤器</li>
+        <li>OssConfig — 阿里OSS配置</li>
+        <li>RedisConfig — Redis配置</li>
+        <li>WebMvcConfiguration — MVC配置</li>
+        <li>WebSocketConfiguration — WS配置</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== Frontend Projects ==================== -->
+<div class="section-gap">
+  <div class="fe-section">
+    <div class="fe-title" style="position:relative; text-align:center; margin-bottom:16px;">前端项目</div>
+    <div class="fe-row">
+      <div class="fe-card">
+        <div class="fe-icon">🛡</div>
+        <h3>project-sky-admin-vue-ts</h3>
+        <p>Vue 3 + TypeScript<br>后台管理前端</p>
+      </div>
+      <div class="fe-card">
+        <div class="fe-icon">🌐</div>
+        <h3>culture-user</h3>
+        <p>用户端 H5/小程序<br>前端项目</p>
+      </div>
+      <div class="fe-card">
+        <div class="fe-icon">📱</div>
+        <h3>culture</h3>
+        <p>通用前端项目<br>（管理后台）</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== Tech Stack ==================== -->
+<div class="tech-row">
+  <div class="tech-chip">Spring Boot 2.7.3</div>
+  <div class="tech-chip">MyBatis 2.2.0</div>
+  <div class="tech-chip">MySQL</div>
+  <div class="tech-chip">Redis</div>
+  <div class="tech-chip">Druid</div>
+  <div class="tech-chip">PageHelper</div>
+  <div class="tech-chip">JWT</div>
+  <div class="tech-chip">阿里云 OSS</div>
+  <div class="tech-chip">微信支付</div>
+  <div class="tech-chip">Knife4j (Swagger)</div>
+  <div class="tech-chip">WebSocket</div>
+  <div class="tech-chip">Apache POI</div>
+  <div class="tech-chip">AOP</div>
+  <div class="tech-chip">Vue 3 + TS</div>
+  <div class="tech-chip">Node.js</div>
+</div>
+
+<script>
+  // Simple entrance animation
+  const cards = document.querySelectorAll('.module, .detail-card, .fe-card');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+  cards.forEach(c => {
+    c.style.opacity = '0';
+    c.style.transform = 'translateY(16px)';
+    c.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+    obs.observe(c);
+  });
+</script>
+</body>
+</html>

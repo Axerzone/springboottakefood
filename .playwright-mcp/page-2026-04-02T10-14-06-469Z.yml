@@ -1,0 +1,58 @@
+- generic [ref=e1]:
+  - generic [ref=e5]:
+    - generic [ref=e8]:
+      - generic [ref=e10] [cursor=pointer]: 
+      - generic [ref=e11]: 用户注册
+    - generic [ref=e13]:
+      - generic [ref=e17]:
+        - generic [ref=e18]:
+          - generic [ref=e19]: 
+          - generic [ref=e20]: 上传头像
+        - button "Choose File" [ref=e21] [cursor=pointer]
+      - generic [ref=e22]:
+        - generic [ref=e23]:
+          - generic [ref=e24]: 用户名
+          - textbox "用户名" [ref=e27]:
+            - /placeholder: 请输入用户名
+            - text: testuser001
+        - generic [ref=e28]:
+          - generic [ref=e29]: 密码
+          - textbox "密码" [ref=e32]:
+            - /placeholder: 请输入密码
+            - text: "123456"
+        - generic [ref=e33]:
+          - generic [ref=e34]: 确认密码
+          - textbox "确认密码" [ref=e37]:
+            - /placeholder: 请再次输入密码
+            - text: "123456"
+        - generic [ref=e38]:
+          - generic [ref=e39]: 姓名
+          - textbox "姓名" [ref=e42]:
+            - /placeholder: 请输入真实姓名
+            - text: 张三
+        - generic [ref=e43]:
+          - generic [ref=e44]: 手机号
+          - textbox "手机号" [ref=e47]:
+            - /placeholder: 请输入手机号
+            - text: "13800138001"
+        - generic [ref=e48]:
+          - generic [ref=e49]: 性别
+          - radiogroup [ref=e53]:
+            - radio " 男" [checked] [ref=e54] [cursor=pointer]:
+              - generic [ref=e56]: 
+              - generic [ref=e57]: 男
+            - radio " 女" [ref=e58] [cursor=pointer]:
+              - generic [ref=e60]: 
+              - generic [ref=e61]: 女
+        - generic [ref=e62]:
+          - generic [ref=e63]: 身份证号
+          - textbox "身份证号" [ref=e66]:
+            - /placeholder: 请输入身份证号
+            - text: "110101199001011234"
+      - generic [ref=e67]:
+        - button "注 册" [active] [ref=e68] [cursor=pointer]:
+          - generic [ref=e74]: 注 册
+        - button "返回登录" [ref=e71] [cursor=pointer]:
+          - generic [ref=e73]: 返回登录
+  - dialog [ref=e75]:
+    - generic [ref=e76]: Network Error

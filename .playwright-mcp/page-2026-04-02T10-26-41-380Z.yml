@@ -1,0 +1,22 @@
+- generic [ref=e72]:
+  - generic [ref=e75]:
+    - generic [ref=e76]: 地址管理
+    - generic [ref=e78] [cursor=pointer]: 新增地址
+  - generic [ref=e79]:
+    - radiogroup
+  - tablist [ref=e80]:
+    - tab " 点餐" [ref=e81] [cursor=pointer]:
+      - generic [ref=e83]: 
+      - generic [ref=e84]: 点餐
+    - tab " 购物车" [ref=e85] [cursor=pointer]:
+      - generic [ref=e87]: 
+      - generic [ref=e88]: 购物车
+    - tab " 订单" [ref=e89] [cursor=pointer]:
+      - generic [ref=e91]: 
+      - generic [ref=e92]: 订单
+    - tab " 地址簿" [selected] [ref=e93] [cursor=pointer]:
+      - generic [ref=e95]: 
+      - generic [ref=e96]: 地址簿
+    - tab " 账号" [ref=e97] [cursor=pointer]:
+      - generic [ref=e99]: 
+      - generic [ref=e100]: 账号

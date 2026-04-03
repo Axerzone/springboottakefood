@@ -1,0 +1,25 @@
+- generic [ref=e5]:
+  - generic [ref=e6]:
+    - generic [ref=e8]: 
+    - heading "蛤蟆小区社区餐馆" [level=2] [ref=e9]
+    - paragraph [ref=e10]: 用心服务，美味到家
+  - generic [ref=e13]:
+    - generic [ref=e14]:
+      - generic [ref=e15]:
+        - generic [ref=e17]: 
+        - generic [ref=e18]: 账号
+        - generic [ref=e19]:
+          - textbox "账号" [ref=e21]:
+            - /placeholder: 请输入账号
+          - generic [ref=e38]: 请填写账号
+      - generic [ref=e22]:
+        - generic [ref=e24]: 
+        - generic [ref=e25]: 密码
+        - textbox "密码" [ref=e28]:
+          - /placeholder: 请输入密码
+    - generic [ref=e29]:
+      - button "登 录" [ref=e30] [cursor=pointer]:
+        - generic [ref=e32]: 登 录
+      - button "注 册" [active] [ref=e33] [cursor=pointer]:
+        - generic [ref=e35]: 注 册
+  - paragraph [ref=e37]: 登录/注册即代表同意《用户服务协议》
