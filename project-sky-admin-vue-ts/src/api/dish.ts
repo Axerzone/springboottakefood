@@ -78,7 +78,7 @@ export const commonDownload = (params: any) => {
   })
 }
 
-// 起售停售---批量起售停售接口
+// 上架下架---批量上架下架接口
 export const dishStatusByStatus = (params: any) => {
   return request({
     url: `/dish/status/${params.status}`,

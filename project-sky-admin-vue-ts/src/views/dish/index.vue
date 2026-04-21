@@ -87,7 +87,7 @@
           <template slot-scope="scope">
             <div class="tableColumn-status"
                  :class="{ 'stop-use': String(scope.row.status) === '0' }">
-              {{ String(scope.row.status) === '0' ? '停售' : '启售' }}
+              {{ String(scope.row.status) === '0' ? '下架' : '上架' }}
             </div>
           </template>
         </el-table-column>
@@ -117,7 +117,7 @@
                          delBut: scope.row.status != '0'
                        }"
                        @click="statusHandle(scope.row)">
-              {{ scope.row.status == '0' ? '启售' : '停售' }}
+              {{ scope.row.status == '0' ? '上架' : '下架' }}
             </el-button>
           </template>
         </el-table-column>
@@ -173,11 +173,11 @@ export default class extends Vue {
   private saleStatus: any = [
     {
       value: 0,
-      label: '停售'
+      label: '下架'
     },
     {
       value: 1,
-      label: '启售'
+      label: '上架'
     }
   ]
 
@@ -296,7 +296,7 @@ export default class extends Vue {
       cancelButtonText: '取消',
       type: 'warning'
     }).then(() => {
-      // 起售停售---批量起售停售接口
+      // 上架下架---批量上架下架接口
       dishStatusByStatus(this.dishState)
         .then(res => {
           if (res && res.data && res.data.code === 1) {

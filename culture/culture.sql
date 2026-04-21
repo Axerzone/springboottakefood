@@ -412,43 +412,6 @@ CREATE TABLE `review` (
   INDEX `idx_status`   (`status`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='用户评价表';
 
--- ============================================================
--- 新增表：优惠券/折扣表
--- ============================================================
-DROP TABLE IF EXISTS `coupon`;
-CREATE TABLE `coupon` (
-  `id`                BIGINT         NOT NULL AUTO_INCREMENT PRIMARY KEY,
-  `name`              VARCHAR(64)    NOT NULL COMMENT '优惠券名称',
-  `type`              TINYINT        NOT NULL COMMENT '类型：1满减 2折扣 3立减',
-  `threshold_amount`  DECIMAL(10,2)  DEFAULT NULL COMMENT '满减门槛（满X元）',
-  `discount_value`    DECIMAL(10,2)  NOT NULL COMMENT '优惠值（减Y元或打Z折）',
-  `max_discount`      DECIMAL(10,2)  DEFAULT NULL COMMENT '最大折扣金额',
-  `valid_from`        DATETIME       NOT NULL COMMENT '有效期开始',
-  `valid_until`       DATETIME       NOT NULL COMMENT '有效期结束',
-  `total_quantity`    INT            NOT NULL DEFAULT 0 COMMENT '发放总量',
-  `used_quantity`     INT            NOT NULL DEFAULT 0 COMMENT '已使用数量',
-  `per_user_limit`    INT            NOT NULL DEFAULT 1 COMMENT '每人限领张数',
-  `scope_type`        TINYINT        NOT NULL DEFAULT 1 COMMENT '适用范围：1全场 2指定商品/套餐',
-  `status`            TINYINT        NOT NULL DEFAULT 1 COMMENT '状态：1启用 0禁用',
-  `create_time`       DATETIME       NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  `update_time`       DATETIME       NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-  `create_user`       BIGINT         DEFAULT NULL,
-  `update_user`       BIGINT         DEFAULT NULL,
-  INDEX `idx_type`   (`type`),
-  INDEX `idx_status` (`status`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='优惠券/折扣表';
-
--- ============================================================
--- 新增表：优惠券关联商品表
--- ============================================================
-DROP TABLE IF EXISTS `coupon_dish`;
-CREATE TABLE `coupon_dish` (
-  `id`         BIGINT  NOT NULL AUTO_INCREMENT PRIMARY KEY,
-  `coupon_id`  BIGINT  NOT NULL COMMENT '优惠券ID',
-  `dish_id`    BIGINT  DEFAULT NULL COMMENT '关联菜品ID',
-  `setmeal_id` BIGINT  DEFAULT NULL COMMENT '关联套餐ID',
-  INDEX `idx_coupon_id` (`coupon_id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='优惠券关联商品/套餐表';
 
 -- ============================================================
 -- 新增表：店铺营业设置表
@@ -497,5 +460,27 @@ CREATE TABLE `notice` (
   INDEX `idx_type`   (`type`),
   INDEX `idx_status` (`status`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='运营通知表';
+
+-- ============================================================
+-- 折扣活动表
+-- ============================================================
+DROP TABLE IF EXISTS `discount_activity`;
+CREATE TABLE `discount_activity` (
+  `id`             BIGINT         NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  `name`           VARCHAR(100)   NOT NULL COMMENT '活动名称',
+  `type`           TINYINT        NOT NULL COMMENT '1-菜品 2-套餐',
+  `target_id`      BIGINT         NOT NULL COMMENT '菜品或套餐ID',
+  `discount_type`  TINYINT        NOT NULL COMMENT '1-折扣率(如80=8折) 2-固定优惠价',
+  `discount_value` DECIMAL(10,2)  NOT NULL COMMENT '折扣值',
+  `start_time`     DATETIME       NOT NULL COMMENT '开始时间',
+  `end_time`       DATETIME       NOT NULL COMMENT '结束时间',
+  `status`         TINYINT        NOT NULL DEFAULT 1 COMMENT '1-启用 0-禁用',
+  `create_time`    DATETIME       NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `update_time`    DATETIME       NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  `create_user`    BIGINT         DEFAULT NULL,
+  `update_user`    BIGINT         DEFAULT NULL,
+  INDEX `idx_target`        (`type`, `target_id`),
+  INDEX `idx_status_time`   (`status`, `start_time`, `end_time`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='折扣活动表';
 
 -- Dump completed on 2025-12-07 21:26:08

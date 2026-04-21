@@ -164,24 +164,6 @@ const router = new Router({
           }
         },
         {
-          path: "coupon",
-          component: () =>
-            import(/* webpackChunkName: "shopTable" */ "@/views/coupon/index.vue"),
-          meta: {
-            title: "优惠券管理",
-            icon: "icon-coupon"
-          }
-        },
-        {
-          path: "coupon/add",
-          component: () =>
-            import(/* webpackChunkName: "shopTable" */ "@/views/coupon/add.vue"),
-          meta: {
-            title: "优惠券编辑",
-            hidden: true
-          }
-        },
-        {
           path: "store",
           component: () =>
             import(/* webpackChunkName: "shopTable" */ "@/views/store/index.vue"),
@@ -205,6 +187,24 @@ const router = new Router({
             import(/* webpackChunkName: "shopTable" */ "@/views/notice/add.vue"),
           meta: {
             title: "通知编辑",
+            hidden: true
+          }
+        },
+        {
+          path: "discount",
+          component: () =>
+            import(/* webpackChunkName: "shopTable" */ "@/views/discount/index.vue"),
+          meta: {
+            title: "营销管理",
+            icon: "icon-discount"
+          }
+        },
+        {
+          path: "discount/add",
+          component: () =>
+            import(/* webpackChunkName: "shopTable" */ "@/views/discount/add.vue"),
+          meta: {
+            title: "添加折扣",
             hidden: true
           }
         }

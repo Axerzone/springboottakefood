@@ -42,7 +42,7 @@ export default class extends Vue {
 
   nowIndex = 2 - 1
   value = []
-  tabsParam = ['昨日', '近7日', '近30日', '本周', '本月']
+  tabsParam = ['昨日', '近7日', '近30日', '本月']
   @Watch('flag')
   getNowIndex(val) {
     this.nowIndex = val

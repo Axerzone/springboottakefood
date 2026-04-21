@@ -423,9 +423,15 @@ export default class extends Vue {
   }
 
   imageChange(value: any) {
-    // strip the proxy prefix, keep only the filename for backend API
-    if (value && value.includes('/api/common/download?name=')) {
-      this.ruleForm.image = value.split('name=')[1] || ''
+    // 从URL中提取文件名
+    if (!value) {
+      this.ruleForm.image = ''
+      return
+    }
+    // 处理 /api/common/download?name=xxx 格式
+    const match = value.match(/name=([^&]+)$/)
+    if (match) {
+      this.ruleForm.image = decodeURIComponent(match[1])
     } else {
       this.ruleForm.image = value
     }

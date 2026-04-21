@@ -59,7 +59,7 @@
           <template slot-scope="scope">
             <div class="tableColumn-status"
                  :class="{ 'stop-use': String(scope.row.status) === '0' }">
-              {{ String(scope.row.status) === '0' ? '禁用' : '启用' }}
+              {{ String(scope.row.status) === '0' ? '已下架' : '已上架' }}
             </div>
           </template>
         </el-table-column>
@@ -89,7 +89,7 @@
                          delBut: scope.row.status != '0'
                        }"
                        @click="statusHandle(scope.row)">
-              {{ scope.row.status == '1' ? '禁用' : '启用' }}
+              {{ scope.row.status == '1' ? '下架' : '上架' }}
             </el-button>
           </template>
         </el-table-column>
@@ -308,7 +308,7 @@ export default class extends Vue {
   private statusHandle(row: any) {
     this.id = row.id
     this.status = row.status
-    this.$confirm('确认调整该分类的状态?', '提示', {
+    this.$confirm('确认调整该分类的上架状态?', '提示', {
       confirmButtonText: '确定',
       cancelButtonText: '取消',
       type: 'warning',
@@ -317,7 +317,7 @@ export default class extends Vue {
       enableOrDisableEmployee({ id: this.id, status: !this.status ? 1 : 0 })
         .then(res => {
           if (String(res.status) === '200') {
-            this.$message.success('分类状态更改成功！')
+            this.$message.success('分类上架状态更改成功！')
             this.init()
           }
         })

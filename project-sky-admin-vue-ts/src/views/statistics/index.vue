@@ -28,7 +28,6 @@ import {
   get1stAndToday,
   past7Day,
   past30Day,
-  pastWeek,
   pastMonth,
 } from '@/utils/formValidate'
 import {
@@ -155,9 +154,6 @@ export default class extends Vue {
         this.tateData = past30Day()
         break
       case 4:
-        this.tateData = pastWeek()
-        break
-      case 5:
         this.tateData = pastMonth()
         break
     }

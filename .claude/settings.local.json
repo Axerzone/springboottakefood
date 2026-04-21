@@ -47,7 +47,16 @@
       "Bash(node:*)",
       "Bash(grep -n \"shoppingCart\\\\|order/list\" \"D:/springboottakefood/sky-take-out/sky-take-out/sky-server/src/main/java/com/sky/controller/user/\"*.java)",
       "Bash(mvn spring-boot:run -pl sky-server -am -DskipTests)",
-      "Bash(echo \"Backend starting in background, PID: $!\")"
+      "Bash(echo \"Backend starting in background, PID: $!\")",
+      "Read(//d//**)",
+      "Read(//c/ProgramData/MySQL/**)",
+      "mcp__plugin_playwright_playwright__browser_navigate",
+      "mcp__plugin_playwright_playwright__browser_snapshot",
+      "mcp__plugin_playwright_playwright__browser_console_messages",
+      "Bash(java -jar \"D:/springboottakefood/sky-take-out/sky-server/target/sky-server-1.0-SNAPSHOT.jar\")",
+      "Bash(curl -s http://localhost:8080/doc.html -o /dev/null -w \"%{http_code}\")",
+      "Bash(netstat -ano)",
+      "Bash(xargs -I{} taskkill //f //pid {})"
     ]
   }
 }
